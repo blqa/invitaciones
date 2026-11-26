@@ -7,6 +7,10 @@
 <meta name="description" content="Fiesta de cumpleaños de Valery · 5 años · Viernes 4 de diciembre, 11:00 am">
 <meta property="og:title" content="¡Valery cumple 5! 🎤">
 <meta property="og:description" content="Fiesta Guerreras del K-pop · Viernes 4 de diciembre · 11:00 am · Colegio Luis Pasteur">
+<meta property="og:image" content="https://invitacion.godsplan.dev/valery/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#1b0a33">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -68,11 +72,14 @@ h2{font:400 clamp(30px,8.5vw,48px)/1.05 Bungee,Fredoka,sans-serif;margin:0 0 10p
 .coreano{display:block;margin-top:10px;color:var(--rosa2);font-size:15px}
 .pase{display:inline-block;margin-top:16px;padding:10px 20px;border-radius:14px;background:linear-gradient(90deg,#ff4fb833,#8b3dff33);border:1px solid var(--rosa);font-size:16px}
 .pase b{color:var(--oro)}
-.palitos{display:flex;justify-content:center;gap:clamp(30px,12vw,90px);margin-top:26px}
-.palitos svg{width:46px;height:96px;animation:agita 1.2s ease-in-out infinite;transform-origin:50% 100%}
-.palitos svg:nth-child(2){animation-delay:-.4s}.palitos svg:nth-child(3){animation-delay:-.8s}
+.grupo{position:relative;width:min(84vw,400px);margin:26px auto 0}
+.grupo img{position:relative;z-index:1;display:block;width:100%;height:auto;filter:drop-shadow(0 0 26px #ff4fb866);transform:translateY(70px) scale(.92);opacity:0;transition:transform 1.1s cubic-bezier(.2,.9,.3,1.15) .9s,opacity .8s .9s}
+.encendido .grupo img{transform:none;opacity:1}
+.piso{position:absolute;left:-14%;right:-14%;bottom:-26px;height:80px;background:radial-gradient(ellipse at center,#ff4fb899,#8b3dff55 45%,#0000 70%);z-index:0}
+.palo{position:absolute;bottom:34%;width:44px;height:92px;z-index:2;animation:agita 1.2s ease-in-out infinite;transform-origin:50% 100%}
+.palo.izq{left:-9%}.palo.der{right:-9%;animation-delay:-.6s}
 @keyframes agita{0%,100%{transform:rotate(-14deg)}50%{transform:rotate(14deg)}}
-.baja{display:inline-block;margin-top:18px;color:var(--lila);animation:bote 2s infinite}
+.baja{display:inline-block;margin-top:34px;color:var(--lila);animation:bote 2s infinite}
 @keyframes bote{50%{transform:translateY(8px)}}
 
 /* ===== Cuenta regresiva ===== */
@@ -81,6 +88,12 @@ h2{font:400 clamp(30px,8.5vw,48px)/1.05 Bungee,Fredoka,sans-serif;margin:0 0 10p
 .reloj div{background:#ffffff0d;border:1px solid #ff4fb855;border-radius:18px;padding:14px 4px;box-shadow:0 0 24px -10px var(--rosa) inset}
 .reloj b{display:block;font:400 clamp(28px,9vw,42px)/1 Bungee;color:#fff;text-shadow:0 0 14px var(--rosa);font-variant-numeric:tabular-nums}
 .reloj span{font-size:14px;color:var(--suave)}
+
+.cartelband{background:radial-gradient(ellipse 70% 50% at 50% 55%,#8b3dff55,#0000 70%),var(--noche2);overflow:hidden}
+.cartel{position:relative;width:min(92vw,460px);margin:22px auto 0;animation:flota 4s ease-in-out infinite}
+.cartel img{display:block;width:100%;height:auto;filter:drop-shadow(0 18px 40px #ff4fb866)}
+.cartel svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.cartel text{font-family:Bungee,'Archivo Black',sans-serif}
 
 /* ===== Detalles ===== */
 .det{background:var(--noche2)}
@@ -169,10 +182,11 @@ footer a{color:var(--rosa2)}
     <p style="margin:18px 0 0"><span class="tema"><svg width="18" height="18" viewBox="0 0 24 24" fill="#ffd76a"><path d="M12 2l2.9 6.9L22 9.6l-5.4 4.8 1.6 7.1L12 17.8 5.8 21.5l1.6-7.1L2 9.6l7.1-.7z"/></svg>Fiesta Guerreras del K-pop</span>
     <span class="coreano">생일 축하해! · ¡Feliz cumpleaños!</span></p>
     <div class="pase" id="pase" hidden>Pase para <b id="paseNom"></b> <span id="paseNum"></span></div>
-    <div class="palitos" aria-hidden="true">
-      <svg viewBox="0 0 46 96"><defs><radialGradient id="bola" cx=".4" cy=".35"><stop offset="0" stop-color="#fff"/><stop offset=".45" stop-color="#ffb3e0"/><stop offset="1" stop-color="#ff4fb8"/></radialGradient></defs><rect x="19" y="38" width="8" height="56" rx="4" fill="#c9a7ff"/><rect x="17" y="40" width="12" height="10" rx="3" fill="#8b3dff"/><circle cx="23" cy="22" r="19" fill="url(#bola)"/><path d="M23 12l3 6 6 1-4.5 4 1 6-5.5-3-5.5 3 1-6L14 19l6-1z" fill="#fff" opacity=".9"/></svg>
-      <svg viewBox="0 0 46 96"><defs><radialGradient id="bola2" cx=".4" cy=".35"><stop offset="0" stop-color="#fff"/><stop offset=".45" stop-color="#d9c8f5"/><stop offset="1" stop-color="#8b3dff"/></radialGradient></defs><rect x="19" y="38" width="8" height="56" rx="4" fill="#ffb3e0"/><rect x="17" y="40" width="12" height="10" rx="3" fill="#ff4fb8"/><circle cx="23" cy="22" r="19" fill="url(#bola2)"/><path d="M23 30s-9-5.5-9-11a5 5 0 019-3 5 5 0 019 3c0 5.5-9 11-9 11z" fill="#fff" opacity=".9"/></svg>
-      <svg viewBox="0 0 46 96"><rect x="19" y="38" width="8" height="56" rx="4" fill="#c9a7ff"/><rect x="17" y="40" width="12" height="10" rx="3" fill="#8b3dff"/><circle cx="23" cy="22" r="19" fill="url(#bola)"/><path d="M23 12l3 6 6 1-4.5 4 1 6-5.5-3-5.5 3 1-6L14 19l6-1z" fill="#fff" opacity=".9"/></svg>
+    <div class="grupo">
+      <svg class="palo izq" aria-hidden="true" viewBox="0 0 46 96"><defs><radialGradient id="bola" cx=".4" cy=".35"><stop offset="0" stop-color="#fff"/><stop offset=".45" stop-color="#ffb3e0"/><stop offset="1" stop-color="#ff4fb8"/></radialGradient></defs><rect x="19" y="38" width="8" height="56" rx="4" fill="#c9a7ff"/><rect x="17" y="40" width="12" height="10" rx="3" fill="#8b3dff"/><circle cx="23" cy="22" r="19" fill="url(#bola)"/><path d="M23 12l3 6 6 1-4.5 4 1 6-5.5-3-5.5 3 1-6L14 19l6-1z" fill="#fff" opacity=".9"/></svg>
+      <img src="grupo.webp" width="483" height="605" alt="Las guerreras del K-pop">
+      <svg class="palo der" aria-hidden="true" viewBox="0 0 46 96"><defs><radialGradient id="bola2" cx=".4" cy=".35"><stop offset="0" stop-color="#fff"/><stop offset=".45" stop-color="#d9c8f5"/><stop offset="1" stop-color="#8b3dff"/></radialGradient></defs><rect x="19" y="38" width="8" height="56" rx="4" fill="#ffb3e0"/><rect x="17" y="40" width="12" height="10" rx="3" fill="#ff4fb8"/><circle cx="23" cy="22" r="19" fill="url(#bola2)"/><path d="M23 30s-9-5.5-9-11a5 5 0 019-3 5 5 0 019 3c0 5.5-9 11-9 11z" fill="#fff" opacity=".9"/></svg>
+      <i class="piso"></i>
     </div>
     <a href="#cuenta" class="baja" aria-label="Ver más"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></a>
   </div>
@@ -185,6 +199,18 @@ footer a{color:var(--rosa2)}
     <h2 class="rv">¡Cuenta regresiva!</h2>
     <div class="reloj rv d1" id="reloj"></div>
     <p class="rv d2" style="margin-top:24px"><a class="btn gh" id="cal" target="_blank" rel="noopener">📅 Guardar en mi calendario</a></p>
+  </div>
+</section>
+
+<!-- PÓSTER -->
+<section class="band cartelband">
+  <div class="wrap">
+    <div class="kick rv">Invitadas especiales</div>
+    <h2 class="rv">¡Las guerreras te esperan!</h2>
+    <div class="cartel rv d1">
+      <img src="topper.webp" width="672" height="848" alt="Póster de las guerreras del K-pop con el nombre de Valery" loading="lazy">
+      <svg viewBox="0 0 672 848" aria-hidden="true"><text x="336" y="712" text-anchor="middle" font-size="50" fill="#a3166b" stroke="#fff" stroke-width="2" paint-order="stroke" textLength="470" lengthAdjust="spacingAndGlyphs" id="liston">VALERY · 5 AÑOS</text></svg>
+    </div>
   </div>
 </section>
 
